@@ -1,0 +1,69 @@
+.sp-title .sp-track-jump { display:none; }
+.sp-reporting p { color:var(--muted); }
+.sp-dashboard .sp-reporting {
+  grid-template-columns:minmax(0,1.42fr) minmax(355px,1fr);
+  align-items:start;
+}
+.sp-reporting aside { display:grid; min-width:0; gap:var(--gap); }
+.sp-reporting .sp-text-button { margin-top:.65em; font-size:.94em; }
+.sp-reporting .sp-field { min-width:0; }
+.sp-reporting fieldset { min-width:0; }
+.sp-reporting input, .sp-reporting textarea { background:#fff; color:var(--deep); }
+.sp-reporting .sp-field input { padding-block:.72em; }
+.sp-reporting textarea { resize:vertical; }
+.rp-coords { display:grid; grid-template-columns:1fr 1fr; gap:1em; }
+.rp-attachment { margin-top:1.2em; }
+.rp-attachment strong span { font-size:.94em; color:var(--muted); font-weight:400; }
+.rp-attachment .sp-photo { min-height:110px; padding:1.25em .5em; gap:.45em; margin:.6em 0 0; }
+.rp-attachment .sp-photo label:hover { border-color:var(--pine); }
+.rp-preview {
+  display:flex; align-items:center; margin-top:.65em; gap:1em;
+  padding:.7em; border-radius:10px; background:#f3f7f1;
+}
+.rp-preview img { max-width:40%; max-height:138px; border-radius:10px; }
+.rp-preview span { overflow-wrap:anywhere; }
+.rp-preview button { margin-left:auto; padding:.6em; border-radius:50%; background:white; }
+.rp-disclosure { margin:1.25em 0; font-size:.93em; max-width:60ch; }
+.sp-reporting .rp-form [role=alert] { color:#a33116; margin-bottom:.9em; }
+.rp-track.sp-card { position:relative; overflow:hidden; }
+.rp-route { width:34%; position:absolute; right:0; top:0; pointer-events:none; }
+.rp-track h2 { max-width:72%; font-size:clamp(23px,1.9vw,34px); }
+.sp-reporting .rp-track p { color:var(--muted); margin-top:.62em; max-width:68%; }
+.sp-reporting .rp-track [role=alert] { color:#9b3522; max-width:100%; }
+.rp-track form { position:relative; margin-top:1.55em; }
+.rp-track input { letter-spacing:0; scroll-margin-block:12em; }
+.rp-track-actions, .rp-portal > div { display:flex; align-items:center; gap:1.3em; flex-wrap:wrap; }
+.rp-track-actions { margin-top:1.15em; }
+.rp-track-actions .sp-primary { background:var(--leaf); color:var(--deep); }
+.rp-track-actions .sp-primary:not(:disabled):hover { background:#e1ffad; }
+.rp-track-actions button + button { font-size:.92em; text-decoration:underline; text-underline-offset:3px; }
+.sp-dashboard .rp-track :focus-visible { outline-color:var(--pine); }
+.rp-track ol { margin-top:1.4em; padding-top:.65em; border-top:1px solid var(--line); }
+.rp-track li { display:flex; align-items:center; flex-wrap:wrap; gap:.5em; margin-top:.6em; }
+.rp-track li svg { color:var(--leaf); }
+.rp-track time { font-size:.9em; color:var(--muted); }
+.rp-portal h2 { display:flex; align-items:center; gap:.55em; }
+.rp-portal h2 svg { flex-shrink:0; }
+.rp-portal > p { margin-top:1em; }
+.rp-portal .sp-draft { margin-bottom:0; padding:1em; background:#f5f8f4; border-radius:10px; max-height:10em; overflow:auto; }
+.rp-portal > div { margin-top:.7em; justify-content:space-between; gap:.6em; }
+.rp-success > span { display:inline-grid; place-items:center; background:var(--leaf); width:60px; height:60px; border-radius:50%; margin-bottom:1em; }
+.rp-success > p { margin-top:.8em; }
+.rp-success > button { margin-top:1.5em; }
+.rp-code { margin-top:1.6em; padding:1.2em; background:#eef5eb; border-radius:10px; }
+.rp-code code { display:block; margin-top:.4em; font-size:clamp(14px,1.4vw,22px); overflow-wrap:anywhere; user-select:all; }
+@media (max-width:900px) {
+  .sp-dashboard .sp-reporting { grid-template-columns:100%; }
+  .sp-title .sp-track-jump { display:inline-flex; }
+  .rp-route { max-width:165px; }
+}
+@media (max-width:600px) {
+  .rp-form > button { width:100%; }
+  .sp-reporting .sp-field :is(input,textarea) { font-size:16px; }
+  .rp-track h2 { font-size:21px; }
+  .rp-portal h2 { font-size:18px; }
+  .rp-attachment .sp-photo label { font-size:12px; }
+  .rp-track-actions { gap:.75em; }
+}
+.rp-nearby p { margin:.5em 0; color:var(--muted); }
+.rp-nearby a { display:inline-block; padding:.3em 0; color:var(--pine); text-decoration:underline; }

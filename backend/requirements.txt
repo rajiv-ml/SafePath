@@ -1,0 +1,10 @@
+fastapi==0.170.4
+uvicorn==0.58.0
+inference-sdk==1.12.1
+python-multipart==0.0.37
+python-dotenv==1.2.2
+pillow==13.0.0
+pydantic==2.14.4
+starlette==1.11.2
+
+google-auth[requests]==2.63.7

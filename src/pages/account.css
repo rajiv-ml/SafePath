@@ -1,0 +1,5 @@
+.sp-dashboard .sp-account { max-width:780px; }
+.sp-account .sp-card { padding:var(--pad); display:grid; gap:1.2em; }
+.sp-account p { color:var(--muted); line-height:1.6; }
+.sp-account li { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.8em; border-top:1px solid var(--line); padding:1em 0; overflow-wrap:anywhere; }
+.sp-account .sp-primary { justify-self:start; }

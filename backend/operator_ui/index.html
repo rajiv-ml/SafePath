@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Complaint review | SafePath</title>
+    <link rel="icon" href="/logo.webp" />
+    <link rel="stylesheet" href="/console.css" />
+    <script defer src="/console.js"></script>
+  </head>
+  <body>
+    <header>
+      <img src="/logo.webp" alt="" />SafePath <span>Operator console</span
+      ><button id="lock" hidden>Lock</button>
+    </header>
+    <main>
+      <form id="unlock" class="card">
+        <h1>Operator access</h1>
+        <p>
+          Enter the temporary code from the SafePath terminal. The console locks after 15 minutes of inactivity.
+        </p>
+        <label
+          >Access code<input
+            id="code"
+            type="password"
+            autocomplete="off"
+            required
+        /></label>
+        <button class="primary">Open dashboard</button>
+      </form>
+      <p id="message" role="status"></p>
+      <section id="workspace" hidden>
+        <div class="line">
+          <h1>Complaint review</h1>
+          <button id="refresh">Refresh</button>
+        </div>
+        <div class="filters">
+          <input
+            id="search"
+            type="search"
+            placeholder="Search by ID, location or description"
+            aria-label="Search reports"
+          />
+          <select id="filter" aria-label="Status">
+            <option value="">All statuses</option>
+            <option value="submitted">Submitted</option>
+            <option value="reviewing">Under review</option>
+            <option value="resolved">Resolved</option>
+            <option value="closed">Closed without repair</option>
+          </select>
+        </div>
+        <div class="layout">
+          <section class="card">
+            <div class="line">
+              <h2>Review queue</h2>
+              <b id="count"></b>
+            </div>
+            <p>Open reports first, highest priority first.</p>
+            <div id="list"></div>
+          </section>
+          <section
+            class="card"
+            id="detail"
+            aria-label="Report details"
+            tabindex="-1"
+          ></section>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
