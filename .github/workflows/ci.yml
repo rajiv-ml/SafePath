@@ -25,6 +25,10 @@ jobs:
       - run: python -m pip check
       - run: npm run build
       - run: python -B -m unittest discover -s backend/tests
-      - run: npx playwright install --with-deps chromium
+      - run: google-chrome --version
       - run: python -B -m backend.tests.e2e
+        env:
+          CHROME_TEST: '1'
       - run: node backend/tests/operator-idle.mjs
+        env:
+          CHROME_TEST: '1'
