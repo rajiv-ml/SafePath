@@ -1,6 +1,35 @@
 # SafePath
 
+[![SafePath CI](https://github.com/rajiv-ml/SafePath/actions/workflows/ci.yml/badge.svg)](https://github.com/rajiv-ml/SafePath/actions/workflows/ci.yml)
+![React and TypeScript](https://img.shields.io/badge/React-TypeScript-164E63)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-306998)
+![FastAPI](https://img.shields.io/badge/API-FastAPI-006858)
+![SQLite](https://img.shields.io/badge/Storage-SQLite-15466C)
+![Leaflet](https://img.shields.io/badge/Maps-Leaflet-416C12)
+
+**From a road photo to a tracked repair request.**
+
 SafePath lets residents check a road photo for possible potholes, submit a complaint and track it with a private receipt. The React frontend uses Vite and Leaflet. The FastAPI service stores reports in SQLite and sends photos to Roboflow only when analysis is requested.
+
+![SafePath home page with photo analysis and a city overview](docs/screenshots/home.png)
+
+[Local setup](#local-setup) · [Architecture](#architecture) · [Model evaluation](#model-evaluation) · [Tests](#checks)
+
+## Product tour
+
+| Review detections | Explore reports |
+| --- | --- |
+| [![Confidence slider and two numbered detections](docs/screenshots/detector.png)](docs/screenshots/detector.png) | [![Bengaluru map with numbered report pins and status totals](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) |
+| Adjust the minimum confidence without another API call. | Select a pin to inspect the corresponding report. |
+
+Screenshots use isolated demo data and simulated detector output. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).
+
+<details>
+<summary>View the local operator console</summary>
+
+![Operator reviewing photo evidence, priority and complaint history](docs/screenshots/operator.png)
+
+</details>
 
 ## What you can do
 
@@ -14,6 +43,19 @@ SafePath lets residents check a road photo for possible potholes, submit a compl
 | Explore the map | Switch between Delhi, Mumbai, Bengaluru and Chennai. The map recenters on the selected city. Choose **View public reports** to switch from demonstration data to resident submissions. |
 
 **Privacy and scope.** Reports are private by default. Opting in shares a public road name, city, report number, status and update time. Shared coordinates are rounded to two decimal places. Photos, private location text, descriptions and receipt codes stay out of the public feed. SafePath does not file government grievances.
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Resident["Resident · React + TypeScript"] -->|Reports and tracking| API[FastAPI]
+    Resident -->|Optional sign-in| Google[Google Identity]
+    Resident -->|ID token| API
+    Resident -->|Leaflet map tiles| OSM[OpenStreetMap]
+    API -->|Photo analysis on request| RF[Roboflow]
+    API <-->|Reports and history| DB[(SQLite)]
+    Operator[Local operator console] <-->|Evidence, assessments and status| DB
+```
 
 ## Resident website and admin dashboard
 
@@ -80,9 +122,20 @@ The review queue ranks open reports by age, nearby open reports, reviewed pothol
 
 The [YOLO benchmark](backend/BENCHMARK.md) tunes the threshold on validation images and measures precision, recall, F1, average precision and latency on held-out test images. The screened v10 comparison used 46 validation and 24 test images. At the new model's validation-selected 65% cutoff, it found 41 of 48 annotated test potholes with 9 false detections. The app starts at 45% to surface more candidates for review. The benchmark results do not describe that lower cutoff.
 
-These results are preliminary. The test set contained no undamaged roads, and overlap with training images is unknown. An empty detection result does not establish that a road is safe.
+| Screened test set | Previous model | Current model |
+| --- | ---: | ---: |
+| Correct detections | 43 | 41 |
+| False detections | 28 | 9 |
+| Missed potholes | 5 | 7 |
+| Precision | 60.6% | 82.0% |
+| Recall | 89.6% | 85.4% |
+| Median hosted latency | 1.38 s | 1.59 s |
+
+The current model produced 19 fewer false detections and missed two more potholes. These results are preliminary. The test set contained no undamaged roads, and overlap with training images is unknown. An empty detection result does not establish that a road is safe.
 
 ## Checks
+
+[GitHub Actions](.github/workflows/ci.yml) runs the production build, Python dependency checks, backend tests and browser workflows on pushes and pull requests. No Google or Roboflow credentials are required.
 
 | Command | Purpose |
 | --- | --- |
@@ -108,3 +161,13 @@ node backend/tests/operator-idle.mjs
 The end-to-end suite builds the frontend in a temporary directory and starts isolated API and operator servers with a temporary SQLite database. It checks detection, guest reporting, operator updates, account history and public map markers. Google and Roboflow responses are simulated and external map tiles are blocked. Verify live integrations separately before deployment.
 
 See [model benchmarking](backend/BENCHMARK.md) and [deployment notes](backend/DEPLOYMENT.md). Keep local datasets, databases, environment files and generated dependency folders out of commits.
+
+## Future improvements
+
+- Evaluate the 45% default on a larger independent dataset that includes undamaged roads, shadows and standing water.
+- Compare duplicate suggestions against operator decisions in dense urban areas.
+- Validate priority weights with maintenance teams before using them to allocate repairs.
+
+## Rights
+
+All rights reserved for original SafePath code and documentation. No open-source license is granted. Third-party dependencies, fonts, imagery and map data remain subject to their respective terms.
