@@ -67,7 +67,8 @@ renderButton(root){const b=document.createElement("button"); b.textContent="Test
   operator.on("dialog", (dialog) => dialog.accept());
   await operator.fill("#code", TEST_CODE);
   await button(operator, "Open dashboard").click();
-  await operator.locator("#detail img").evaluate((img) => img.decode());
+  // The console inserts the image before its authenticated photo request finishes.
+  await operator.locator('#detail img[src^="blob:"]').evaluate((img) => img.decode());
   await operator.getByLabel("Verified potholes").fill("2");
   await button(operator, "Save assessment").click();
   await operator.getByText(/Review priority .*10\/100/).waitFor();
